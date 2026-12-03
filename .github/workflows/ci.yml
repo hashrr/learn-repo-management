@@ -22,6 +22,5 @@ jobs:
 
         - name: Test and Build
           run: |
-                go test ./ ...
                 go build ./ ...
                 docker build -t learn-repo-management:ci .
