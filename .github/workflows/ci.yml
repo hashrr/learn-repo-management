@@ -1,0 +1,26 @@
+name: go-ci
+
+on:
+    pull_request:
+      branches:
+        - master
+
+permissions:
+    contents: read
+
+jobs:
+  ci:
+      name: CI
+      runs-on: ubuntu-latest
+
+      steps:
+        - uses: actions/checkout@v7
+        - uses: actions/setup-go@v7
+          with:
+              go-version-file: go.mod
+              cache: false
+
+        - name: Test and Build
+          run: |
+                go build ./ ...
+                docker build -t learn-repo-management:ci .
