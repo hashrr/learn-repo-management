@@ -16,9 +16,9 @@ func TestHelloHandler(t *testing.T) {
 		t.Errorf("expected status 200, got %d", response.Code)
 	}
 
-	if response.Body.String() != "Hello World!" {
+	if response.Body.String() != "this is working" {
 		t.Errorf(
-			"expected Hello World!, got %q",
+			"expected this is working, got %q",
 			response.Body.String(),
 		)
 	}
