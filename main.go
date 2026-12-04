@@ -2,7 +2,9 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
+	"time"
 )
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
@@ -13,10 +15,15 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprint(w, "healthy")
 }
 
+func timeHandler(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprint(w, time.DateTime)
+}
+
 func main() {
 	http.HandleFunc("/", helloHandler)
 	http.HandleFunc("/healthz", healthHandler)
+	http.HandleFunc("/time", timeHandler)
 
 	fmt.Println("starting server on :8080")
-	http.ListenAndServe(":8080", nil)
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
