@@ -8,15 +8,15 @@ import (
 )
 
 func helloHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, "this is working")
+	fmt.Fprint(w, "this is working")
 }
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, "healthy")
+	fmt.Fprint(w, "healthy")
 }
 
 func timeHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Println(w, time.DateTime)
+	fmt.Fprint(w, time.DateTime)
 }
 
 func main() {
